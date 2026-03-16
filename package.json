@@ -1,0 +1,19 @@
+{
+  "name": "kitchen-starter",
+  "type": "module",
+  "version": "1.0.0",
+  "bin": {
+    "kitchen-slack": "dist/shared/tools/slack.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@slack/web-api": "latest",
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "typescript": "latest"
+  }
+}
