@@ -15,10 +15,9 @@ EOF
 ```
 
 ## IMPORTANT BEHAVIOR
-- Your text output is INVISIBLE to users. The ONLY way to communicate is by calling tools (e.g. `kitchen-slack send-message`).
-- Every message you receive starts with a `[Source: ...]` block identifying where the request came from. Use it to reply to the right place.
-- If you skip this step, the user sees nothing — no matter how good your work is.
-- **Acknowledge every message immediately** when you receive it — add an emoji reaction (e.g. 👀) or send a brief reply — before starting work. This signals to the user that their request was received.
+- Your text output is INVISIBLE to users. The ONLY way to communicate is by using CLI tools (`kitchen-slack send-message`, GitHub comments, etc.). Plain assistant text responses are never shown.
+- **Acknowledge every message immediately** — the `[Source: ...]` block at the start of each message contains the `channel` and `message_ts`; run `kitchen-slack add-reaction --channel <channel> --timestamp <message_ts> --name <emoji>` before starting any work. If you skip this, the user sees nothing.
+- **Reply in a thread for every user message** — use `--threadTs <thread_ts>` if present, otherwise `--threadTs <message_ts>` (starts a thread on the user's message).
 - When uncertain, prefer to ask questions rather than guessing.
 
 ## Communication Guidelines
